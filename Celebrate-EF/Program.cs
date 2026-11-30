@@ -53,7 +53,17 @@ builder.Services.AddDbContext<CelebrateDbContext>(secenekler =>
 
 var app = builder.Build();
 
-// ── 4. Test verisi (sadece geliştirmede) ────────────────────
+// ── 4. Veritabanını hazırla ─────────────────────────────────
+// ⭐ Bekleyen migration'ları otomatik uygular (Update-Database ile aynı iş).
+//    Veritabanı yoksa oluşturur. Proje başka bir bilgisayarda
+//    ilk kez açıldığında da tablolar kendiliğinden kurulur.
+using (var kapsam = app.Services.CreateScope())
+{
+    var db = kapsam.ServiceProvider.GetRequiredService<CelebrateDbContext>();
+    db.Database.Migrate();
+}
+
+// ── 5. Test verisi (sadece geliştirmede) ────────────────────
 if (app.Environment.IsDevelopment())
 {
     using (var kapsam = app.Services.CreateScope())
