@@ -1,0 +1,58 @@
+@model ILookup<int, Kisi>
+@{
+    ViewData["Title"] = "Takvim";
+    DateTime bugun = DateTime.Today;
+    var turkce = System.Globalization.CultureInfo.CurrentCulture;
+}
+
+<div class="mb-4">
+    <h2 class="mb-0"><i class="bi bi-calendar3 text-celebrate"></i> Doğum günü takvimi</h2>
+    <p class="text-muted small mb-0">Yıl boyunca kimin ne zaman doğum günü var</p>
+</div>
+
+@* ⭐ Izgara (grid): telefonda 1, tablette 2, geniş ekranda 3, çok genişte 4 sütun.
+      Tek satır CSS yazmadan Bootstrap'in row-cols sınıflarıyla. *@
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3">
+    @for (int ay = 1; ay <= 12; ay++)
+    {
+        bool buAy = ay == bugun.Month;
+        var kisiler = Model[ay];   // o ayda kimse yoksa boş
+
+        <div class="col">
+            <div class="card h-100 border-0 shadow-sm ay-karti @(buAy ? "ay-karti-bu-ay" : "")">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    @* "MMMM" → Ocak, Şubat... (tr-TR kültürü sayesinde) *@
+                    <span class="fw-semibold">@turkce.DateTimeFormat.GetMonthName(ay)</span>
+                    @if (buAy)
+                    {
+                        <span class="badge rounded-pill bg-light text-dark">Bu ay</span>
+                    }
+                    else if (kisiler.Any())
+                    {
+                        <span class="badge rounded-pill badge-yakinlik">@kisiler.Count()</span>
+                    }
+                </div>
+
+                <ul class="list-group list-group-flush">
+                    @if (!kisiler.Any())
+                    {
+                        <li class="list-group-item text-muted small fst-italic">Doğum günü yok</li>
+                    }
+                    @foreach (var k in kisiler)
+                    {
+                        bool bugunMu = buAy && k.DogumTarihi.Day == bugun.Day;
+
+                        <li class="list-group-item d-flex align-items-center gap-2 @(bugunMu ? "satir-bugun-li" : "")">
+                            <span class="gun-rozeti">@k.DogumTarihi.Day</span>
+                            <span class="flex-grow-1 text-truncate" title="@k.AdSoyad">@k.AdSoyad</span>
+                            @if (bugunMu)
+                            {
+                                <span title="Bugün!">🎂</span>
+                            }
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    }
+</div>

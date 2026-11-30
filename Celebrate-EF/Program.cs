@@ -69,8 +69,8 @@ if (app.Environment.IsDevelopment())
     using (var kapsam = app.Services.CreateScope())
     {
         var db = kapsam.ServiceProvider.GetRequiredService<CelebrateDbContext>();
-        // TODO: VeriTohumlayici'ya KisileriEkleAsync yazınca bu satırı aç
-        // await VeriTohumlayici.KisileriEkleAsync(db);
+        // admin hesabına örnek kişiler (zaten varsa bir şey yapmaz)
+        await VeriTohumlayici.KisileriEkleAsync(db);
     }
 }
 else

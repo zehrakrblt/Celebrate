@@ -17,18 +17,61 @@ public class KisiController : Controller
     }
 
     // ══════════════════════════════════════════════════════
-    //  LİSTE — GET: /Kisi  (veya /Kisi/Index)
+    //  LİSTE — GET: /Kisi  veya  /Kisi?ara=ayşe&yakinlik=1
+    //  ara ve yakinlik boşsa → filtre yok, herkes listelenir.
     // ══════════════════════════════════════════════════════
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? ara, Yakinlik? yakinlik)
     {
         // ⭐ "Where KullaniciId == ..." yazmadık!
         //    DbContext'teki global query filter her sorguya otomatik ekliyor:
         //    sadece silinmemiş VE giriş yapan kullanıcıya ait kişiler gelir.
-        List<Kisi> kisiler = await _db.Kisiler
-            .OrderBy(k => k.AdSoyad)
-            .ToListAsync();
 
-        return View(kisiler);
+        // ⭐ IQueryable: sorgu henüz ÇALIŞMADI, sadece hazırlanıyor.
+        //    Aşağıdaki if'ler koşula göre Where ekler; ToListAsync'te
+        //    hepsi TEK bir SQL sorgusuna dönüşüp veritabanında çalışır.
+        IQueryable<Kisi> sorgu = _db.Kisiler;
+
+        if (!string.IsNullOrWhiteSpace(ara))
+        {
+            string aranan = ara.Trim();
+            sorgu = sorgu.Where(k => k.AdSoyad.Contains(aranan));   // SQL: LIKE '%ayşe%'
+        }
+
+        if (yakinlik.HasValue)
+        {
+            sorgu = sorgu.Where(k => k.Yakinlik == yakinlik.Value);
+        }
+
+        List<Kisi> kisiler = await sorgu.ToListAsync();
+
+        // Görünüm için: form kutularında seçilenler kalsın + "hiç kişi yok" ile "sonuç yok"u ayırabilelim
+        ViewBag.Ara = ara;
+        ViewBag.Yakinlik = yakinlik;
+        ViewBag.FiltreVar = !string.IsNullOrWhiteSpace(ara) || yakinlik.HasValue;
+        ViewBag.ToplamKisi = await _db.Kisiler.CountAsync();
+
+        // Yaş, kalan gün hesapla + en yakın doğum günü en üstte olacak şekilde sırala
+        List<DogumGunuSatiri> satirlar = DogumGunuSatiri.Olustur(kisiler, DateTime.Today);
+
+        return View(satirlar);
+    }
+
+    // ══════════════════════════════════════════════════════
+    //  YILLIK TAKVİM — GET: /Kisi/Takvim
+    //  12 ay, her ayda o ay doğanlar (gün sırasıyla).
+    // ══════════════════════════════════════════════════════
+    public async Task<IActionResult> Takvim()
+    {
+        List<Kisi> kisiler = await _db.Kisiler.ToListAsync();
+
+        // ⭐ ToLookup: "ay numarası → o ayın kişileri" şeklinde gruplar.
+        //    aylar[3] → Mart'ta doğanlar. O ayda kimse yoksa boş liste döner (hata değil).
+        ILookup<int, Kisi> aylar = kisiler
+            .OrderBy(k => k.DogumTarihi.Day)
+            .ThenBy(k => k.AdSoyad)
+            .ToLookup(k => k.DogumTarihi.Month);
+
+        return View(aylar);
     }
 
     // ══════════════════════════════════════════════════════

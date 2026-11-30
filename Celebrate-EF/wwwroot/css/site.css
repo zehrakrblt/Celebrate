@@ -62,3 +62,111 @@ body {
   color: var(--celebrate-ana);
   font-weight: 500;
 }
+
+/* ══════════════════════════════════════════════════════
+   ANA SAYFA (PANEL)
+   ══════════════════════════════════════════════════════ */
+.bg-celebrate {
+  background: var(--celebrate-ana) !important;
+  color: #fff;
+}
+
+/* İstatistik kartı: solda yuvarlak simge, sağda sayı */
+.istatistik-karti .card-body {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.istatistik-karti i {
+  font-size: 1.5rem;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--celebrate-acik);
+  color: var(--celebrate-ana);
+  flex-shrink: 0;           /* dar ekranda simge ezilmesin */
+}
+.istatistik-sayi {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Bugün doğum günü olan kişinin kartı: renk geçişli arka plan */
+.bugun-karti {
+  background: linear-gradient(135deg, var(--celebrate-ana), #C2577F);
+  color: #fff;
+  box-shadow: 0 .5rem 1rem rgba(138, 59, 92, .25);
+}
+
+/* Takvim yaprağı: üstte ay (renkli şerit), altta gün */
+.takvim-yapragi {
+  width: 3.25rem;
+  text-align: center;
+  border-radius: .5rem;
+  overflow: hidden;         /* köşeler şeridi de kessin */
+  border: 1px solid #e5e5e5;
+  flex-shrink: 0;
+}
+.takvim-ay {
+  background: var(--celebrate-ana);
+  color: #fff;
+  font-size: .7rem;
+  text-transform: uppercase;
+  padding: 1px 0;
+}
+.takvim-gun {
+  font-size: 1.25rem;
+  font-weight: 700;
+  padding: 2px 0;
+}
+
+/* Kişilerim tablosunda bugün doğum günü olan satır */
+.satir-bugun > td {
+  background: var(--celebrate-acik) !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   TAKVİM SAYFASI
+   ══════════════════════════════════════════════════════ */
+.ay-karti .card-header {
+  background: #fff;
+  border-bottom: 2px solid var(--celebrate-acik);
+}
+
+/* İçinde bulunduğumuz ay: başlığı renkli, kartı hafif büyük gölgeli */
+.ay-karti-bu-ay {
+  box-shadow: 0 .5rem 1rem rgba(138, 59, 92, .2) !important;
+}
+.ay-karti-bu-ay .card-header {
+  background: var(--celebrate-ana);
+  color: #fff;
+  border-bottom: none;
+}
+
+/* Gün numarası: küçük yuvarlak rozet */
+.gun-rozeti {
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: var(--celebrate-acik);
+  color: var(--celebrate-ana);
+  font-weight: 700;
+  font-size: .85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.satir-bugun-li {
+  background: var(--celebrate-acik);
+}
+
+/* Giriş/Kayıt sayfalarında alt bilgi (footer) yok → alttaki boşluğa gerek yok */
+body.sayfa-hesap {
+  margin-bottom: 0;
+}

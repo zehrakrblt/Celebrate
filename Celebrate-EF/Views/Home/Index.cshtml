@@ -1,8 +1,127 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model AnaSayfaViewModel
+@{
+    ViewData["Title"] = "Ana Sayfa";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+@* ── Karşılama ─────────────────────────────────────────── *@
+<div class="mb-4">
+    <h2 class="mb-1">Merhaba, @User.Identity?.Name 👋</h2>
+    <p class="text-muted mb-0">@DateTime.Today.ToString("d MMMM yyyy, dddd")</p>
 </div>
+
+@if (Model.ToplamKisi == 0)
+{
+    @* ── Boş durum: hiç kişi yoksa panel yerine yönlendirme ── *@
+    <div class="card border-0 shadow-sm text-center p-5">
+        <i class="bi bi-balloon-heart fs-1 text-celebrate"></i>
+        <h5 class="mt-3">Hadi başlayalım!</h5>
+        <p class="text-muted">Sevdiklerini ekle, kimin doğum günü yaklaşıyor burada gör.</p>
+        <div>
+            <a asp-controller="Kisi" asp-action="Ekle" class="btn btn-celebrate">
+                <i class="bi bi-person-plus"></i> İlk kişiyi ekle
+            </a>
+        </div>
+    </div>
+}
+else
+{
+    @* ── İstatistik kartları ──────────────────────────────
+       row-cols-1 → telefonda alt alta, row-cols-md-3 → geniş ekranda yan yana *@
+    <div class="row row-cols-1 row-cols-md-3 g-3 mb-4">
+        <div class="col">
+            <div class="card border-0 shadow-sm istatistik-karti">
+                <div class="card-body">
+                    <i class="bi bi-people"></i>
+                    <div>
+                        <div class="istatistik-sayi">@Model.ToplamKisi</div>
+                        <div class="text-muted small">Toplam kişi</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card border-0 shadow-sm istatistik-karti">
+                <div class="card-body">
+                    <i class="bi bi-calendar-heart"></i>
+                    <div>
+                        <div class="istatistik-sayi">@Model.BuAyki</div>
+                        <div class="text-muted small">Bu ay doğanlar (@DateTime.Today.ToString("MMMM"))</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card border-0 shadow-sm istatistik-karti">
+                <div class="card-body">
+                    <i class="bi bi-alarm"></i>
+                    <div>
+                        <div class="istatistik-sayi">@Model.YediGunIcinde</div>
+                        <div class="text-muted small">7 gün içinde</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* ── Bugün doğum günü olanlar ─────────────────────── *@
+    @if (Model.Bugunkuler.Count > 0)
+    {
+        <h5 class="mb-3"><i class="bi bi-cake2 text-celebrate"></i> Bugün doğum günü olanlar</h5>
+        <div class="row row-cols-1 row-cols-md-2 g-3 mb-4">
+            @foreach (var s in Model.Bugunkuler)
+            {
+                <div class="col">
+                    <div class="card border-0 bugun-karti">
+                        <div class="card-body d-flex align-items-center gap-3">
+                            <div class="fs-1">🎂</div>
+                            <div>
+                                <h5 class="mb-0">@s.Kisi.AdSoyad</h5>
+                                <div>Bugün <strong>@s.GirecegiYas</strong> yaşına giriyor!</div>
+                                <span class="badge rounded-pill bg-light text-dark mt-1">@s.Kisi.Yakinlik.GorunenAd()</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    @* ── Yaklaşan doğum günleri (30 gün) ─────────────── *@
+    <h5 class="mb-3"><i class="bi bi-calendar-event text-celebrate"></i> Önümüzdeki 30 gün</h5>
+
+    @if (Model.Yaklasanlar.Count == 0)
+    {
+        <div class="card border-0 shadow-sm p-4 text-center text-muted">
+            Önümüzdeki 30 günde doğum günü yok. 🎈
+        </div>
+    }
+    else
+    {
+        <div class="card border-0 shadow-sm">
+            <ul class="list-group list-group-flush">
+                @foreach (var s in Model.Yaklasanlar)
+                {
+                    <li class="list-group-item d-flex align-items-center gap-3 py-3">
+                        @* Takvim yaprağı görünümlü tarih kutusu *@
+                        <div class="takvim-yapragi">
+                            <div class="takvim-ay">@s.SonrakiTarih.ToString("MMM")</div>
+                            <div class="takvim-gun">@s.SonrakiTarih.Day</div>
+                        </div>
+
+                        <div class="flex-grow-1">
+                            <div class="fw-semibold">@s.Kisi.AdSoyad</div>
+                            <div class="text-muted small">
+                                @s.GirecegiYas yaşına giriyor · @s.SonrakiTarih.ToString("dddd")
+                            </div>
+                        </div>
+
+                        @* 7 gün ve daha yakınsa vurgulu rozet *@
+                        <span class="badge rounded-pill @(s.KalanGun <= 7 ? "bg-celebrate" : "bg-light text-dark")">
+                            @s.KalanGunMetni
+                        </span>
+                    </li>
+                }
+            </ul>
+        </div>
+    }
+}
