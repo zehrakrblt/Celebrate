@@ -1,11 +1,13 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Celebrate_EF</title>
+    <title>@ViewData["Title"] - Celebrate</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    @* Simgeler (hediye, kişi, çıkış...) için Bootstrap Icons *@
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Celebrate_EF.styles.css" asp-append-version="true" />
 </head>
@@ -13,33 +15,77 @@
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Celebrate_EF</a>
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-gift"></i> Celebrate
+                </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+                        aria-expanded="false" aria-label="Menüyü aç/kapat">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">
+                                <i class="bi bi-house"></i> Ana Sayfa
+                            </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Kisi" asp-action="Index">
+                                <i class="bi bi-people"></i> Kişilerim
+                            </a>
                         </li>
                     </ul>
+
+                    @* ⭐ Giriş yapan kişinin adı + çıkış butonu.
+                       User.Identity.Name → HesapController'da ClaimTypes.Name'e koyduğumuz AdSoyad. *@
+                    @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    {
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="text-muted small">
+                                <i class="bi bi-person-circle"></i> @User.Identity.Name
+                            </span>
+
+                            @* ⚠️ Çıkış bir FORM (POST), link (GET) değil.
+                               Durumu değiştiren işlemler GET olmamalı.
+                               asp-action kullanan form, güvenlik anahtarını (AntiForgery) kendisi ekler. *@
+                            <form asp-controller="Hesap" asp-action="Cikis" method="post" class="m-0">
+                                <button type="submit" class="btn btn-sm btn-outline-secondary">
+                                    <i class="bi bi-box-arrow-right"></i> Çıkış
+                                </button>
+                            </form>
+                        </div>
+                    }
                 </div>
             </div>
         </nav>
     </header>
     <div class="container">
         <main role="main" class="pb-3">
+
+            @* ⭐ Bir sayfadan diğerine taşınan tek seferlik mesajlar (TempData).
+               Örnek: Kayıttan sonra "Hoş geldiniz ..." mesajı. Bir kez gösterilip silinir. *@
+            @if (TempData["Basarili"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="bi bi-check-circle"></i> @TempData["Basarili"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+                </div>
+            }
+            @if (TempData["Bilgi"] != null)
+            {
+                <div class="alert alert-info alert-dismissible fade show" role="alert">
+                    <i class="bi bi-info-circle"></i> @TempData["Bilgi"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+                </div>
+            }
+
             @RenderBody()
         </main>
     </div>
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2026 - Celebrate_EF - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            &copy; 2026 - Celebrate · Doğum günü hatırlatıcısı
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
