@@ -150,30 +150,11 @@ public class HesapController : Controller
     }
 
     // ══════════════════════════════════════════════════════
-    //  YARDIMCI: çerezi oluştur (giriş + kayıt ortak kullanır)
+    //  YARDIMCI: çerezi oluştur
+    //  Asıl kod Data/OturumYardimcisi.cs'te (ProfilController da kullanıyor)
     // ══════════════════════════════════════════════════════
-    private async Task OturumAcAsync(Kullanici kullanici, bool beniHatirla)
+    private Task OturumAcAsync(Kullanici kullanici, bool beniHatirla)
     {
-        var iddialar = new List<Claim>
-        {
-            // ⭐ DbContext'teki query filter tam olarak bunu okuyor
-            new Claim(ClaimTypes.NameIdentifier, kullanici.KullaniciId.ToString()),
-            new Claim(ClaimTypes.Name, kullanici.AdSoyad),
-            new Claim("KullaniciAdi", kullanici.KullaniciAdi)
-        };
-
-        var kimlik = new ClaimsIdentity(iddialar,
-            CookieAuthenticationDefaults.AuthenticationScheme);
-
-        var ozellikler = new AuthenticationProperties
-        {
-            IsPersistent = beniHatirla,
-            AllowRefresh = true
-        };
-
-        await HttpContext.SignInAsync(
-            CookieAuthenticationDefaults.AuthenticationScheme,
-            new ClaimsPrincipal(kimlik),
-            ozellikler);
+        return OturumYardimcisi.OturumAcAsync(HttpContext, kullanici, beniHatirla);
     }
 }

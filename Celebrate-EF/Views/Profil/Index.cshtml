@@ -1,0 +1,59 @@
+@model ProfilViewModel
+@{
+    ViewData["Title"] = "Profilim";
+    ViewData["Sekme"] = "bilgi";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+
+        <partial name="_ProfilSekmeleri" />
+
+        <div class="card border-0 shadow-sm rounded-top-0">
+            <div class="card-body p-4">
+
+                @* ── Küçük hesap özeti ── *@
+                <div class="row text-center mb-4 g-2">
+                    <div class="col-6">
+                        <div class="profil-ozet">
+                            <div class="fw-bold fs-5">@Model.KisiSayisi</div>
+                            <div class="text-muted small">Takip edilen kişi</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="profil-ozet">
+                            <div class="fw-bold fs-5">@Model.UyelikTarihi.ToString("MMMM yyyy")</div>
+                            <div class="text-muted small">Üyelik tarihi</div>
+                        </div>
+                    </div>
+                </div>
+
+                <form asp-action="Index" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Kullanıcı adı</label>
+                        @* disabled + name yok → forma hiç gönderilmez. Sadece bilgi amaçlı. *@
+                        <input class="form-control" value="@Model.KullaniciAdi" disabled />
+                        <div class="form-text">Kullanıcı adı değiştirilemez.</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="AdSoyad" class="form-label"></label>
+                        <input asp-for="AdSoyad" class="form-control" />
+                        <span asp-validation-for="AdSoyad" class="text-danger small"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-celebrate">
+                        <i class="bi bi-check-lg"></i> Kaydet
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

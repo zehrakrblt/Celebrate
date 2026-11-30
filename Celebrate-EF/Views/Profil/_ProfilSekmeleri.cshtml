@@ -1,0 +1,35 @@
+@* ══════════════════════════════════════════════════════
+   Profil sayfalarının ortak üst kısmı: baş harf yuvarlağı + sekmeler.
+   Hangi sekmenin aktif olduğunu sayfa ViewData["Sekme"] ile söylüyor.
+   ══════════════════════════════════════════════════════ *@
+@{
+    string sekme = ViewData["Sekme"] as string ?? "";
+    string ad = User.Identity?.Name ?? "";
+
+    // "Ayşe Yılmaz" → "AY" (avatar için baş harfler)
+    string basHarfler = string.Concat(
+        ad.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+          .Take(2)
+          .Select(kelime => char.ToUpper(kelime[0])));
+}
+
+<div class="d-flex align-items-center gap-3 mb-4">
+    <div class="profil-avatar">@basHarfler</div>
+    <div>
+        <h3 class="mb-0">@ad</h3>
+        <p class="text-muted small mb-0">Profil ayarları</p>
+    </div>
+</div>
+
+<ul class="nav nav-tabs mb-0">
+    <li class="nav-item">
+        <a class="nav-link @(sekme == "bilgi" ? "active" : "")" asp-controller="Profil" asp-action="Index">
+            <i class="bi bi-person"></i> Bilgilerim
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @(sekme == "sifre" ? "active" : "")" asp-controller="Profil" asp-action="Sifre">
+            <i class="bi bi-shield-lock"></i> Şifre değiştir
+        </a>
+    </li>
+</ul>

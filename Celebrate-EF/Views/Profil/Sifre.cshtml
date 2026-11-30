@@ -1,0 +1,52 @@
+@model SifreDegistirViewModel
+@{
+    ViewData["Title"] = "Şifre değiştir";
+    ViewData["Sekme"] = "sifre";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+
+        <partial name="_ProfilSekmeleri" />
+
+        <div class="card border-0 shadow-sm rounded-top-0">
+            <div class="card-body p-4">
+
+                <form asp-action="Sifre" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="MevcutSifre" class="form-label"></label>
+                        <input asp-for="MevcutSifre" class="form-control" autocomplete="current-password" autofocus />
+                        <span asp-validation-for="MevcutSifre" class="text-danger small"></span>
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <div class="mb-3">
+                        <label asp-for="YeniSifre" class="form-label"></label>
+                        @* autocomplete="new-password" → tarayıcı güçlü şifre önerebilir *@
+                        <input asp-for="YeniSifre" class="form-control" autocomplete="new-password" />
+                        <span asp-validation-for="YeniSifre" class="text-danger small"></span>
+                        <div class="form-text">En az 6 karakter.</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="YeniSifreTekrar" class="form-label"></label>
+                        <input asp-for="YeniSifreTekrar" class="form-control" autocomplete="new-password" />
+                        <span asp-validation-for="YeniSifreTekrar" class="text-danger small"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-celebrate">
+                        <i class="bi bi-shield-check"></i> Şifreyi değiştir
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -170,3 +170,36 @@ body {
 body.sayfa-hesap {
   margin-bottom: 0;
 }
+
+/* ══════════════════════════════════════════════════════
+   PROFİL SAYFASI
+   ══════════════════════════════════════════════════════ */
+/* Baş harf yuvarlağı (fotoğraf yerine) */
+.profil-avatar {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--celebrate-ana), #C2577F);
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.profil-ozet {
+  background: var(--celebrate-acik);
+  border-radius: .5rem;
+  padding: .75rem;
+}
+
+/* Sekmeler: aktif sekme ana renkte */
+.nav-tabs .nav-link {
+  color: #6c757d;
+}
+.nav-tabs .nav-link.active {
+  color: var(--celebrate-ana);
+  font-weight: 600;
+}

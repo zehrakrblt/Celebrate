@@ -46,9 +46,11 @@
                     @if (User.Identity != null && User.Identity.IsAuthenticated)
                     {
                         <div class="d-flex align-items-center gap-2">
-                            <span class="text-muted small">
+                            @* İsme tıklayınca profil sayfası açılır *@
+                            <a asp-controller="Profil" asp-action="Index"
+                               class="text-muted small text-decoration-none" title="Profilim">
                                 <i class="bi bi-person-circle"></i> @User.Identity.Name
-                            </span>
+                            </a>
 
                             @* ⚠️ Çıkış bir FORM (POST), link (GET) değil.
                                Durumu değiştiren işlemler GET olmamalı.
