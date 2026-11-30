@@ -29,3 +29,36 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+/* ══════════════════════════════════════════════════════
+   CELEBRATE TEMA RENKLERİ
+   ⭐ Renkler değişken (--celebrate-...) olarak tek yerde.
+      Rengi değiştirmek istersen sadece burayı değiştirmen yeter.
+   ══════════════════════════════════════════════════════ */
+:root {
+  --celebrate-ana: #8A3B5C;      /* ana renk (bordo-pembe) */
+  --celebrate-koyu: #6A2B45;     /* üzerine gelince (hover) */
+  --celebrate-acik: #F6E9EF;     /* açık arka plan */
+}
+
+.text-celebrate { color: var(--celebrate-ana); }
+
+.btn-celebrate {
+  background: var(--celebrate-ana);
+  color: #fff;
+}
+.btn-celebrate:hover,
+.btn-celebrate:focus {
+  background: var(--celebrate-koyu);
+  color: #fff;
+}
+
+.navbar-brand {
+  color: var(--celebrate-ana) !important;
+  font-weight: 600;
+}
+
+.badge-yakinlik {
+  background: var(--celebrate-acik);
+  color: var(--celebrate-ana);
+  font-weight: 500;
+}

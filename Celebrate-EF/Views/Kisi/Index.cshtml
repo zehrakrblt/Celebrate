@@ -1,0 +1,79 @@
+@model List<Kisi>
+@{
+    ViewData["Title"] = "Kişilerim";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="mb-0"><i class="bi bi-people text-celebrate"></i> Kişilerim</h2>
+        <p class="text-muted small mb-0">Doğum gününü takip ettiğin @Model.Count kişi</p>
+    </div>
+    <a asp-action="Ekle" class="btn btn-celebrate">
+        <i class="bi bi-person-plus"></i> Yeni kişi
+    </a>
+</div>
+
+@if (Model.Count == 0)
+{
+    @* ⭐ Boş durum: liste boşken kullanıcıya ne yapacağını söyle (boş tablo gösterme). *@
+    <div class="card border-0 shadow-sm text-center p-5">
+        <i class="bi bi-balloon-heart fs-1 text-celebrate"></i>
+        <h5 class="mt-3">Henüz kimseyi eklemedin</h5>
+        <p class="text-muted">Sevdiklerini ekle, doğum günlerini sana biz hatırlatalım.</p>
+        <div>
+            <a asp-action="Ekle" class="btn btn-celebrate">
+                <i class="bi bi-person-plus"></i> İlk kişiyi ekle
+            </a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="card border-0 shadow-sm">
+        @* table-responsive: telefonda tablo taşarsa yatay kaydırılır *@
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Ad Soyad</th>
+                        <th>Doğum tarihi</th>
+                        <th>Yakınlık</th>
+                        <th>Not</th>
+                        <th class="text-end">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var kisi in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@kisi.AdSoyad</td>
+                            @* "d MMMM yyyy" → 5 Mart 1999 *@
+                            <td>@kisi.DogumTarihi.ToString("d MMMM yyyy")</td>
+                            <td>
+                                <span class="badge rounded-pill badge-yakinlik">
+                                    @kisi.Yakinlik.GorunenAd()
+                                </span>
+                            </td>
+                            <td class="text-muted small">@kisi.Not</td>
+                            <td class="text-end text-nowrap">
+                                <a asp-action="Duzenle" asp-route-id="@kisi.KisiId"
+                                   class="btn btn-sm btn-outline-secondary" title="Düzenle">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+
+                                @* Silme bir FORM (POST). class="sil-formu" + data-ad →
+                                   site.js "… silinsin mi?" diye soruyor. *@
+                                <form asp-action="Sil" asp-route-id="@kisi.KisiId" method="post"
+                                      class="d-inline sil-formu" data-ad="@kisi.AdSoyad">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Sil">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

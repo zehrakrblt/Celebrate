@@ -1,0 +1,40 @@
+@model KisiFormViewModel
+@{
+    ViewData["Title"] = "Yeni kişi";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+
+        <a asp-action="Index" class="text-decoration-none small text-muted">
+            <i class="bi bi-arrow-left"></i> Kişilerime dön
+        </a>
+
+        <div class="card border-0 shadow-sm mt-2">
+            <div class="card-body p-4">
+
+                <h4 class="mb-4"><i class="bi bi-person-plus text-celebrate"></i> Yeni kişi ekle</h4>
+
+                @* asp-action="Ekle" + method="post" → KisiController.Ekle(KisiFormViewModel) çalışır.
+                   Form tag helper güvenlik anahtarını (AntiForgery) otomatik ekler. *@
+                <form asp-action="Ekle" method="post">
+
+                    <partial name="_KisiFormAlanlari" />
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-celebrate">
+                            <i class="bi bi-check-lg"></i> Kaydet
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Vazgeç</a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@* Anlık form kontrolü (jQuery validation) sadece form sayfalarında lazım *@
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

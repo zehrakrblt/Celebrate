@@ -79,6 +79,17 @@ else
     app.UseHsts();
 }
 
+// ── 6. Dil/kültür: Türkçe ───────────────────────────────────
+// ⭐ Tarihler bilgisayarın diline göre yazılır (bu bilgisayar Almanca → "5 März").
+//    Uygulamayı her zaman tr-TR yapıyoruz → "5 Mart 1999", "Pazartesi".
+var turkce = new System.Globalization.CultureInfo("tr-TR");
+app.UseRequestLocalization(new Microsoft.AspNetCore.Builder.RequestLocalizationOptions
+{
+    DefaultRequestCulture = new Microsoft.AspNetCore.Localization.RequestCulture(turkce),
+    SupportedCultures = new[] { turkce },
+    SupportedUICultures = new[] { turkce }
+});
+
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();

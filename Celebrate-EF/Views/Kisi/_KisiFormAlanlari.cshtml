@@ -1,0 +1,42 @@
+@model KisiFormViewModel
+
+@* ══════════════════════════════════════════════════════
+   ORTAK FORM ALANLARI (partial view)
+   ⭐ Adı "_" ile başlar: tek başına sayfa değil, parça.
+      Ekle.cshtml ve Duzenle.cshtml ikisi de bunu kullanır:
+      <partial name="_KisiFormAlanlari" />
+      Bir alanı değiştirmek istersen SADECE burayı değiştirirsin.
+   ══════════════════════════════════════════════════════ *@
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+
+<div class="mb-3">
+    <label asp-for="AdSoyad" class="form-label"></label>
+    <input asp-for="AdSoyad" class="form-control" placeholder="Ayşe Yılmaz" autofocus />
+    <span asp-validation-for="AdSoyad" class="text-danger small"></span>
+</div>
+
+<div class="row">
+    <div class="col-sm-6 mb-3">
+        <label asp-for="DogumTarihi" class="form-label"></label>
+        @* [DataType(DataType.Date)] sayesinde type="date" olur → tarayıcı takvim açar.
+           max: bugünden sonrası seçilemesin (sunucu da ayrıca kontrol ediyor). *@
+        <input asp-for="DogumTarihi" class="form-control"
+               max="@DateTime.Today.ToString("yyyy-MM-dd")" />
+        <span asp-validation-for="DogumTarihi" class="text-danger small"></span>
+    </div>
+
+    <div class="col-sm-6 mb-3">
+        <label asp-for="Yakinlik" class="form-label"></label>
+        @* GetEnumSelectList: enum'daki [Display] adlarıyla seçenekleri üretir *@
+        <select asp-for="Yakinlik" class="form-select"
+                asp-items="Html.GetEnumSelectList<Yakinlik>()"></select>
+    </div>
+</div>
+
+<div class="mb-4">
+    <label asp-for="Not" class="form-label"></label>
+    <textarea asp-for="Not" class="form-control" rows="3"
+              placeholder="Örn: Çikolatalı pastayı sever"></textarea>
+    <span asp-validation-for="Not" class="text-danger small"></span>
+</div>

@@ -1,0 +1,39 @@
+@model KisiFormViewModel
+@{
+    ViewData["Title"] = "Kişiyi düzenle";
+    long kisiId = (long)ViewBag.KisiId;
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+
+        <a asp-action="Index" class="text-decoration-none small text-muted">
+            <i class="bi bi-arrow-left"></i> Kişilerime dön
+        </a>
+
+        <div class="card border-0 shadow-sm mt-2">
+            <div class="card-body p-4">
+
+                <h4 class="mb-4"><i class="bi bi-pencil text-celebrate"></i> Kişiyi düzenle</h4>
+
+                @* asp-route-id → adres /Kisi/Duzenle/5 olur; controller "hangi kişi?" sorusunun cevabını buradan alır *@
+                <form asp-action="Duzenle" asp-route-id="@kisiId" method="post">
+
+                    <partial name="_KisiFormAlanlari" />
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-celebrate">
+                            <i class="bi bi-check-lg"></i> Değişiklikleri kaydet
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Vazgeç</a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
